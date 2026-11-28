@@ -27,7 +27,6 @@
 /* Keep navigation controls and their image boxes identical, including on small screens. */
 .nav-strip .nav-button{flex:0 0 55px!important;width:55px!important;min-width:55px;height:55px;max-width:55px;display:flex;justify-content:center;align-items:center;padding:0}
 .nav-strip .nav-button img{width:30px;height:40px;object-fit:contain}
-.quiz-card{max-width:680px;margin:0 auto;display:grid;gap:20px;padding:24px;border-radius:18px;background:#f2f2f7}.quiz-card h2{text-align:center}.quiz-card p{text-align:center;color:#6d6d72}.quiz-question{line-height:1.35;animation:quiz-reveal .45s ease both}.quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;animation:quiz-reveal .5s .35s ease both}.quiz-option{min-height:56px;padding:12px;border-radius:10px;background:white;color:#007aff;text-align:center;overflow-wrap:anywhere}.quiz-option.correct{background:#34c759;color:white;opacity:1}.quiz-option.incorrect{background:#e74c3c;color:white;opacity:1}.quiz-result{text-align:center;font-weight:600}.quiz-coin{display:inline-block;animation:coin-pop .65s ease both}.quiz-card>.primary{min-height:48px}.quiz-card>.primary:disabled{opacity:.5}@keyframes quiz-reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes coin-pop{0%{opacity:0;transform:translateY(18px) scale(.5)}60%{opacity:1;transform:translateY(-8px) scale(1.25)}100%{transform:translateY(0) scale(1)}}@media(max-width:500px){.quiz-card{padding:18px}.quiz-options{grid-template-columns:1fr}}
 .avatar .accessory.accessory-second{right:auto;left:6%}.shop-row{flex-wrap:wrap}.shop-row .description{min-width:120px}
 .avatar .accessory.accessory-second{left:6%;right:auto;top:6%}.avatar .accessory.accessory-second.crown-centered{left:50%;right:auto;top:3%;transform:translateX(-50%);font-size:calc(var(--avatar-size,100px)*.22)}
 .season-switcher{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(440px,100%);gap:5px;padding:5px;margin:0 0 20px;border:1px solid #e3e8ef;border-radius:10px;background:#eef1f5}
@@ -49,3 +48,19 @@
 .crown-match-scorers{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 22px;border-top:1px solid #edf0f4;background:#fafbfc}.crown-match-scorers>span{color:#6c788b;font-size:14px;font-weight:700}.crown-match-scorers>strong{color:#18385e;font-size:16px}.crown-match-scorers i{color:#b28d3b;font-style:normal;padding:0 3px}
 .season-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #e4e9ef;border-radius:11px;background:#fff}.season-summary>div{display:grid;gap:4px;padding:15px 19px}.season-summary>div+div{border-left:1px solid #e9edf2}.season-summary span{color:#778397;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}.season-summary strong{color:#17375c;font-size:19px;font-weight:800}
 @media(max-width:620px){.season-switcher{margin-bottom:17px}.season-switcher button{min-height:53px;padding:7px 11px}.season-one-panel{gap:13px}.season-champion-card{min-height:177px;padding:23px 16px;gap:12px;border-radius:11px}.season-champion-icon{width:46px;height:46px;font-size:23px}.season-champion-copy>span,.crown-match-heading>span{font-size:10px;letter-spacing:.09em}.season-champion-copy>strong{font-size:clamp(35px,10vw,52px)}.season-champion-copy>p{font-size:14px}.season-champion-crown{right:12px;top:14px;font-size:27px;transform:none}.crown-match-heading{padding:16px 16px 12px}.crown-match-heading h2{font-size:20px}.crown-match-score{gap:8px;padding:23px 13px 19px}.crown-match-score>strong{font-size:16px}.crown-score{gap:9px;font-size:38px}.crown-match-scorers{align-items:flex-start;flex-direction:column;gap:6px;padding:13px 16px}.season-summary>div{padding:13px 10px}.season-summary span{font-size:10px}.season-summary strong{font-size:16px}}
+/* Selectores de temporada para historial y goles. */
+.goal-season-switcher{margin-top:12px;margin-bottom:12px}
+.goal-season-caption{margin:0 0 12px;color:#6d6d72;font-size:14px}
+.season-empty{padding:14px 16px;color:#6d6d72}
+.season-archive-section{display:grid;gap:10px}
+.season-archive-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 8px}
+.season-archive-heading h2{color:#142f50;font-size:19px;font-weight:750}
+.season-archive-heading>span{min-width:30px;padding:5px 9px;border-radius:99px;background:#eef1f5;color:#52647c;font-size:12px;font-weight:800;text-align:center}
+.season-match-list{margin:0;padding:0}
+.season-match-list>li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;padding:14px 4px;border-bottom:1px solid #e5e5ea}
+.season-match-scorers{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.season-match-scorers button,.crown-scorer-links button{padding:5px 9px;border-radius:999px;background:#edf6ef;color:#16743a;font-size:13px;font-weight:650}
+.crown-match-date{margin-top:5px;color:#6d7888;font-size:13px}
+.crown-scorer-links{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.crown-scorer-links i{color:#b28d3b;font-style:normal}
+@media(max-width:620px){.season-archive-heading h2{font-size:17px}.season-match-list>li{padding:12px 2px}}
