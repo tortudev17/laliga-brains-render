@@ -7,6 +7,7 @@ import "./styles/global.css";
 import "./styles/feature-pages.css";
 import "./styles/profile.css";
 import "./styles/visual-theme.css";
+import "./styles/seasons.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

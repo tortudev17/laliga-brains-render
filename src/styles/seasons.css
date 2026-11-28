@@ -1,0 +1,59 @@
+.season-switcher{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(440px,100%);gap:5px;padding:5px;margin:0 0 20px;border:1px solid #e3e8ef;border-radius:10px;background:#eef1f5}
+.season-switcher button{min-height:57px;display:grid;align-content:center;gap:3px;padding:8px 15px;border:1px solid transparent;border-radius:7px;background:transparent;color:#657287;text-align:left;cursor:pointer;transition:background .15s,border-color .15s,color .15s,box-shadow .15s}
+.season-switcher button span{font:700 13px Manrope,sans-serif}
+.season-switcher button small{font-size:10px;color:#8792a2}
+.season-switcher button.selected{border-color:#e8dfc4;background:#fff;color:#142f50;box-shadow:0 2px 6px rgba(18,42,73,.07)}
+.season-switcher button.selected small{color:#94742c}
+.season-panel{min-width:0}
+.season-panel-heading{display:flex;align-items:center;gap:8px;margin:4px 0 15px;color:#52647c;font-size:12px;font-weight:800;letter-spacing:.045em;text-transform:uppercase}
+.season-status-dot{width:8px;height:8px;border-radius:50%;background:#38a274;box-shadow:0 0 0 3px #e4f3eb}
+.season-one-panel{display:grid;gap:18px}
+.season-one-panel .season-panel-heading{margin-bottom:0}
+.season-champion-card{position:relative;min-height:205px;display:flex;align-items:center;gap:22px;overflow:hidden;padding:28px 34px;border:1px solid #e7d59e;border-radius:14px;background:radial-gradient(ellipse at 100% 50%,rgba(255,255,255,.6),transparent 37%),linear-gradient(115deg,#fff8df,#f8edc9 56%,#f4e5b4);color:#19385f}
+.season-champion-icon{width:65px;height:65px;flex:none;display:grid;place-items:center;border:1px solid rgba(151,114,29,.24);border-radius:50%;background:rgba(255,255,255,.58);color:#a77f25}
+.season-champion-copy{display:grid;gap:3px}
+.season-champion-copy>span,.crown-match-heading>span{font-size:10px;font-weight:800;letter-spacing:.15em;color:#806528}
+.season-champion-copy>strong{font:900 clamp(40px,7vw,72px)/.98 Manrope,sans-serif;letter-spacing:-.065em;color:#17375c}
+.season-champion-copy>p{margin:7px 0 0;color:#687488;font-size:14px}
+.season-champion-crown{position:absolute;right:39px;top:50%;transform:translateY(-50%);color:rgba(169,131,44,.25)}
+.crown-match-card{overflow:hidden;border:1px solid #e4e9ef;border-radius:12px;background:#fff;box-shadow:0 5px 18px rgba(20,38,68,.045)}
+.crown-match-heading{padding:20px 23px 14px;border-bottom:1px solid #edf0f4}
+.crown-match-heading>span{color:#8a7541}
+.crown-match-heading h2{margin:5px 0 0;color:#142f50;font:800 22px Manrope,sans-serif;letter-spacing:-.04em}
+.crown-match-score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:22px;padding:25px 28px 22px;text-align:center}
+.crown-match-score>strong{color:#18385e;font:800 clamp(17px,3vw,24px) Manrope,sans-serif}
+.crown-match-score>strong:last-child{text-align:right}
+.crown-match-score>strong:first-child{text-align:left}
+.crown-score{display:flex;align-items:center;gap:16px;color:#142f50;font:900 clamp(36px,6vw,52px)/1 Manrope,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.055em}
+.crown-score span{color:#a9b1bd;font-size:.68em}
+.crown-match-scorers{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 22px;border-top:1px solid #edf0f4;background:#fafbfc}
+.crown-match-scorers>span{color:#6c788b;font-size:11px;font-weight:700}
+.crown-match-scorers>strong{color:#18385e;font-size:13px}
+.crown-match-scorers i{color:#b28d3b;font-style:normal;padding:0 3px}
+.season-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #e4e9ef;border-radius:11px;background:#fff}
+.season-summary>div{display:grid;gap:4px;padding:15px 19px}
+.season-summary>div+div{border-left:1px solid #e9edf2}
+.season-summary span{color:#778397;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.season-summary strong{color:#17375c;font:800 17px Manrope,sans-serif}
+@media(max-width:620px){
+  .season-switcher{margin-bottom:17px}
+  .season-switcher button{min-height:53px;padding:7px 11px}
+  .season-panel-heading{font-size:10px;margin-bottom:12px}
+  .season-one-panel{gap:13px}
+  .season-champion-card{min-height:177px;padding:23px 19px;gap:13px;border-radius:11px}
+  .season-champion-icon{width:47px;height:47px}
+  .season-champion-icon svg{width:25px;height:25px}
+  .season-champion-copy>span{font-size:8px;letter-spacing:.11em}
+  .season-champion-copy>strong{font-size:clamp(35px,10vw,52px)}
+  .season-champion-copy>p{font-size:12px}
+  .season-champion-crown{right:14px;top:17px;width:27px;height:27px;transform:none}
+  .crown-match-heading{padding:16px 16px 12px}
+  .crown-match-heading h2{font-size:19px}
+  .crown-match-score{gap:9px;padding:23px 15px 19px}
+  .crown-match-score>strong{font-size:16px}
+  .crown-score{gap:9px;font-size:37px}
+  .crown-match-scorers{align-items:flex-start;flex-direction:column;gap:6px;padding:13px 16px}
+  .season-summary>div{padding:13px 11px}
+  .season-summary span{font-size:9px}
+  .season-summary strong{font-size:15px}
+}

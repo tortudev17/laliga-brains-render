@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { AlertCircle, CalendarDays, ChevronRight } from "lucide-react";
+import { AlertCircle, CalendarDays, ChevronRight, Crown, Trophy } from "lucide-react";
 import { Link } from "react-router-dom";
 import { firebaseRead } from "../services/api/client";
 import { firebaseConfigured } from "../services/firebase/client";
@@ -10,6 +10,7 @@ const MATCH_PAGE_SIZE = 8;
 const emptyStats: TeamStats = { played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0, streak: "—", recentResults: [] };
 
 export function HomePage() {
+  const [selectedSeason, setSelectedSeason] = useState<1 | 2>(2);
   const [latestMatches, setLatestMatches] = useState<MatchRecord[]>([]);
   const [olderMatches, setOlderMatches] = useState<MatchRecord[]>([]);
   const [teamStats, setTeamStats] = useState<Record<string, TeamStats>>({});
@@ -80,6 +81,9 @@ export function HomePage() {
 
   return <>
     <div className="page-heading"><div><h1>LaLiga Brains</h1><p>La rivalidad de 3 ESO y 4 ESO, partido a partido.</p></div><Link to="/partidos" className="link-arrow">Historial completo <ChevronRight size={17} /></Link></div>
+    <SeasonSwitcher selectedSeason={selectedSeason} onSelect={setSelectedSeason} />
+    {selectedSeason === 1 ? <SeasonOnePanel /> : <div id="season-2-panel" role="region" aria-labelledby="season-2-tab" className="season-panel">
+    <div className="season-panel-heading"><span className="season-status-dot" />Temporada 2 · En curso</div>
     {!firebaseConfigured && <div className="setup-notice"><AlertCircle size={18} /><span>Configura <code>VITE_FIREBASE_DATABASE_URL</code> para conectar los datos de tu proyecto Firebase.</span></div>}
     {error && <div className="error-banner" role="alert"><span>{error}</span><button className="button button-secondary button-small" onClick={()=>setRetry((value)=>value+1)}>Reintentar</button></div>}
     <section className="scoreboard" aria-label="Estadísticas de la rivalidad">
@@ -101,7 +105,7 @@ export function HomePage() {
     </section>
 
     <section className="performance-section" aria-label="Totales de la rivalidad">
-      <div className="section-heading"><div><h2>Totales de la rivalidad</h2><p>Balance acumulado de todos los partidos registrados</p></div></div>
+      <div className="section-heading"><div><h2>Totales de la temporada 2</h2><p>Balance acumulado de los partidos registrados esta temporada</p></div></div>
       <div className="performance-grid">
         <AggregateChart threeValue={stats3.goalsFor} fourValue={stats4.goalsFor} title="Goles totales" unit="goles" loading={statsLoading} />
         <AggregateChart threeValue={stats3.points} fourValue={stats4.points} title="Puntos totales" unit="puntos" loading={statsLoading} />
@@ -116,7 +120,42 @@ export function HomePage() {
       {sortedMatches.length > 0 && <div className="table-footnote"><CalendarDays size={15} /> Mostrando {sortedMatches.length} de {totalMatches} {totalMatches === 1 ? "partido" : "partidos"} registrados</div>}
       {hasOlderMatches && <><button className="button button-secondary load-older-matches" disabled={loadingOlder} onClick={() => void loadOlderMatches()}>{loadingOlder ? "Cargando…" : "Cargar partidos anteriores"}</button>{olderError&&<p className="inline-error" role="alert">{olderError} <button className="text-button-dark" onClick={()=>void loadOlderMatches()}>Reintentar</button></p>}</>}
     </section>
+    </div>}
   </>;
+}
+
+function SeasonSwitcher({ selectedSeason, onSelect }: { selectedSeason: 1 | 2; onSelect: (season: 1 | 2) => void }) {
+  return <div className="season-switcher" role="group" aria-label="Temporadas de LaLiga Brains">
+    <button id="season-1-tab" type="button" aria-pressed={selectedSeason === 1} className={selectedSeason === 1 ? "selected" : ""} onClick={() => onSelect(1)}>
+      <span>Temporada 1</span><small>Finalizada</small>
+    </button>
+    <button id="season-2-tab" type="button" aria-pressed={selectedSeason === 2} className={selectedSeason === 2 ? "selected" : ""} onClick={() => onSelect(2)}>
+      <span>Temporada 2</span><small>En curso</small>
+    </button>
+  </div>;
+}
+
+function SeasonOnePanel() {
+  return <div id="season-1-panel" role="region" aria-labelledby="season-1-tab" className="season-panel season-one-panel">
+    <div className="season-panel-heading">Temporada 1 · Finalizada</div>
+    <section className="season-champion-card" aria-label="Ganadores de la temporada 1">
+      <div className="season-champion-icon"><Trophy size={32} strokeWidth={1.8} /></div>
+      <div className="season-champion-copy"><span>GANADORES DE LA TEMPORADA 1</span><strong>CAMPEONES</strong><p>4 ESO se lleva la corona</p></div>
+      <Crown className="season-champion-crown" size={54} strokeWidth={1.5} aria-hidden="true" />
+    </section>
+    <section className="crown-match-card" aria-labelledby="crown-match-title">
+      <div className="crown-match-heading"><span>EL PARTIDO DECISIVO</span><h2 id="crown-match-title">Partido por la corona</h2></div>
+      <div className="crown-match-score" aria-label="4 ESO 3, Profesores 1">
+        <strong>4 ESO</strong><div className="crown-score">3 <span>—</span> 1</div><strong>Profesores</strong>
+      </div>
+      <div className="crown-match-scorers"><span>Goleadores de 4 ESO</span><strong>Piero <i>·</i> Justino <i>·</i> Seve</strong></div>
+    </section>
+    <section className="season-summary" aria-label="Estadísticas de la temporada 1">
+      <div><span>Campeón</span><strong>4 ESO</strong></div>
+      <div><span>Final</span><strong>3 — 1</strong></div>
+      <div><span>Goleadores</span><strong>3</strong></div>
+    </section>
+  </div>;
 }
 
 function AggregateChart({ threeValue, fourValue, title, unit, loading = false }: { threeValue: number; fourValue: number; title: string; unit: string; loading?: boolean }) {
