@@ -44,15 +44,20 @@ export const onRequest = async ({ request }: FirebaseDatabaseContext): Promise<R
     const upstream = await fetch(target, {
       method: request.method,
       headers,
+      cache: "no-store",
       ...(body ? { body } : {}),
     });
     const responseHeaders = new Headers(cors);
     responseHeaders.set("Cache-Control", "no-store");
     responseHeaders.set("Content-Type", upstream.headers.get("Content-Type") ?? "application/json; charset=utf-8");
-    for (const name of ["etag", "x-firebase-etag", "x-firebase-range"]) {
-      const value = upstream.headers.get(name);
-      if (value) responseHeaders.set(name, value);
+    const etag = upstream.headers.get("etag") ?? upstream.headers.get("x-firebase-etag");
+    if (etag) {
+      responseHeaders.set("ETag", etag);
+      responseHeaders.set("X-Firebase-ETag", etag);
     }
+    responseHeaders.set("Access-Control-Expose-Headers", "ETag, X-Firebase-ETag, X-Firebase-Range");
+    const range = upstream.headers.get("x-firebase-range");
+    if (range) responseHeaders.set("X-Firebase-Range", range);
     const responseBody = request.method === "HEAD" || upstream.status === 204 || upstream.status === 304 ? null : upstream.body;
     return new Response(responseBody, { status: upstream.status, headers: responseHeaders });
   } catch {

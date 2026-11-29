@@ -36,6 +36,7 @@
 .season-panel{min-width:0}.season-panel-heading{display:flex;align-items:center;gap:8px;margin:4px 0 15px;color:#52647c;font-size:12px;font-weight:800;letter-spacing:.045em;text-transform:uppercase}
 .season-status-dot{width:8px;height:8px;border-radius:50%;background:#38a274;box-shadow:0 0 0 3px #e4f3eb}.season-one-panel{display:grid;gap:18px}.season-one-panel .season-panel-heading{margin-bottom:0}
 .season-champion-card{position:relative;min-height:205px;display:flex;align-items:center;gap:22px;overflow:hidden;padding:28px 34px;border:1px solid #e7d59e;border-radius:14px;background:radial-gradient(ellipse at 100% 50%,rgba(255,255,255,.6),transparent 37%),linear-gradient(115deg,#fff8df,#f8edc9 56%,#f4e5b4);color:#19385f}
+.season-champion-banner{margin:0 0 16px}.season-champion-copy>small{display:flex;align-items:center;flex-wrap:wrap;gap:6px;color:#687488;font-size:12px}
 .season-champion-icon{width:65px;height:65px;flex:none;display:grid;place-items:center;border:1px solid rgba(151,114,29,.24);border-radius:50%;background:rgba(255,255,255,.58);font-size:30px}
 .season-champion-copy{display:grid;gap:3px}.season-champion-copy>span,.crown-match-heading>span{font-size:12px;font-weight:800;letter-spacing:.13em;color:#806528}
 .season-champion-copy>strong{font-size:clamp(42px,7vw,76px);font-weight:900;line-height:.98;letter-spacing:-.065em;color:#17375c}.season-champion-copy>p{margin:7px 0 0;color:#687488;font-size:16px}
