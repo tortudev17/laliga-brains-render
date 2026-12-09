@@ -74,7 +74,7 @@ export const handler: Handler = async (event) => run(async () => {
     matches: mapRows(matches).sort((a,b)=>Number(b.playedAt)-Number(a.playedAt)),
     recentCoinActivity: mapRows(ledgers).sort((a,b)=>Number(b.createdAt)-Number(a.createdAt)),
     recentFantasyTransfers: mapRows(transfers).sort((a,b)=>Number(b.createdAt)-Number(a.createdAt)),
-    manualGoalAdjustments: mapRows(manualGoalAdjustments).sort((a,b)=>Number(b.createdAt)-Number(a.createdAt)).slice(0,30),
+    manualGoalAdjustments: mapRows(manualGoalAdjustments).map((item): Record<string, unknown> & { id: string; seasonId: 1 } => ({ ...item, seasonId: 1 })).sort((a,b)=>Number(b.createdAt)-Number(a.createdAt)).slice(0,30),
     players: mapRows(players).filter((item) => item.archived !== true),
     archivedPlayers: mapRows(players).filter((item) => item.archived === true),
     fantasyPlayers: fantasyPlayersWithOwners,

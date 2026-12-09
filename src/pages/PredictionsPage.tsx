@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Brain, Check, Clock3, RefreshCw, Sparkles, Target, Trophy } from "lucide-react";
+import { Brain, Check, Clock3, RefreshCw, Sparkles, Target, Trophy } from "../icons";
 import { apiRequest } from "../services/api/client";
 import { isPredictionOpen } from "../utils/predictions";
 import "../styles/predictions.css";

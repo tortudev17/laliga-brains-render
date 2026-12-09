@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Coins, ShieldCheck, Camera } from "lucide-react";
+import { Coins, ShieldCheck, Camera } from "../icons";
 import { useAuth } from "../app/AuthContext";
 import { apiRequest, deleteFirebaseFile, uploadFirebaseFile } from "../services/api/client";
 import type { WalletView, CoinTransaction } from "../types/domain";

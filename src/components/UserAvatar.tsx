@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CircleUserRound } from "lucide-react";
+import { CircleUserRound } from "../icons";
 import { downloadFirebaseFile } from "../services/api/client";
 
 type UserAvatarProps = {

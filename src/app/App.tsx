@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { Bell, LogOut, Menu, Shield, X } from "lucide-react";
+import { Bell, LogOut, Menu, Shield, X } from "../icons";
 import { useAuth } from "./AuthContext";
 import { AuthDialog } from "../components/AuthDialog";
 import { apiRequest } from "../services/api/client";

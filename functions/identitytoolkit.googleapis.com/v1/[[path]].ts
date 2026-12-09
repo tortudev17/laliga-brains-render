@@ -7,7 +7,7 @@ interface FirebaseAuthContext {
 export const onRequest = async ({ request, params, env }: FirebaseAuthContext): Promise<Response> => {
   const source = new URL(request.url);
   const origin = request.headers.get("Origin");
-  const cors = origin === source.origin ? { "Access-Control-Allow-Origin": source.origin, Vary: "Origin" } : {};
+  const cors: Record<string, string> = origin === source.origin ? { "Access-Control-Allow-Origin": source.origin, Vary: "Origin" } : {};
   const endpointValue = params.path;
   const endpoint = Array.isArray(endpointValue) ? endpointValue.join("/") : String(endpointValue ?? "");
 

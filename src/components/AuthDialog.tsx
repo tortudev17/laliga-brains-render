@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ShieldCheck, X } from "lucide-react";
+import { ShieldCheck, X } from "../icons";
 import { useAuth } from "../app/AuthContext";
 import type { UserRole } from "../types/domain";
 

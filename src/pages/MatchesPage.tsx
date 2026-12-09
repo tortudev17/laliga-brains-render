@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CalendarDays } from "lucide-react";
+import { CalendarDays } from "../icons";
 import { firebaseRead } from "../services/api/client";
 import { firebaseConfigured } from "../services/firebase/client";
 import type { MatchRecord } from "../types/domain";

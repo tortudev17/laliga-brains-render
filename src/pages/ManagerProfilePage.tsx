@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, BadgeEuro, ShieldCheck, Users } from "lucide-react";
+import { ArrowLeft, BadgeEuro, ShieldCheck, Users } from "../icons";
 import { Link, useParams } from "react-router-dom";
 import { apiRequest } from "../services/api/client";
 import { UserAvatar } from "../components/UserAvatar";

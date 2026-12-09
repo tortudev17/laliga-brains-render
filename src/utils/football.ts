@@ -34,12 +34,13 @@ export function goalsByPlayer(matches: MatchRecord[]): Record<string, number> {
   }, {});
 }
 
-export interface ManualGoalDelta { playerId: string; amount: number }
+export interface ManualGoalDelta { playerId: string; amount: number; seasonId?: 1 }
 export interface PlayerGoalStats {
   totalGoals: number;
   goalsByMatch: Record<string, number>;
   recentGoals: number;
   manualGoals: number;
+  manualGoalsBySeason: Record<1 | 2, number>;
 }
 
 /** Combines match-attributed goals with audited Piero adjustments. Manual changes never create match contributions. */
@@ -49,15 +50,17 @@ export function calculatePlayerGoalStats(matches: MatchRecord[], adjustments: Ma
   for (const match of ordered) for (const [playerId, rawGoals] of Object.entries(match.goalscorers4ESO ?? {})) {
     const goals = Number(rawGoals);
     if (!Number.isSafeInteger(goals) || goals <= 0) continue;
-    result[playerId] ??= { totalGoals: 0, goalsByMatch: {}, recentGoals: 0, manualGoals: 0 };
+    result[playerId] ??= { totalGoals: 0, goalsByMatch: {}, recentGoals: 0, manualGoals: 0, manualGoalsBySeason: { 1: 0, 2: 0 } };
     result[playerId]!.totalGoals += goals;
     result[playerId]!.goalsByMatch[match.id] = (result[playerId]!.goalsByMatch[match.id] ?? 0) + goals;
   }
   for (const adjustment of adjustments) {
     if (!adjustment.playerId || !Number.isSafeInteger(adjustment.amount) || adjustment.amount === 0) continue;
-    result[adjustment.playerId] ??= { totalGoals: 0, goalsByMatch: {}, recentGoals: 0, manualGoals: 0 };
-    result[adjustment.playerId]!.totalGoals += adjustment.amount;
-    result[adjustment.playerId]!.manualGoals += adjustment.amount;
+    result[adjustment.playerId] ??= { totalGoals: 0, goalsByMatch: {}, recentGoals: 0, manualGoals: 0, manualGoalsBySeason: { 1: 0, 2: 0 } };
+    const stats = result[adjustment.playerId]!;
+    stats.totalGoals += adjustment.amount;
+    stats.manualGoals += adjustment.amount;
+    stats.manualGoalsBySeason[1] += adjustment.amount;
   }
   for (const info of Object.values(result)) {
     info.recentGoals = Object.values(info.goalsByMatch).slice(-5).reduce((sum, goals) => sum + goals, 0);

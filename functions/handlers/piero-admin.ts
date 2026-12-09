@@ -708,7 +708,7 @@ async function adjustPlayerGoals(body: Record<string, unknown>, actorUid: string
     if (currentGoals + amount < 0) return;
     saved = {
       id: idempotencyKey, playerId, playerName: String(profile.name ?? UNKNOWN_4ESO_PLAYER_NAME), amount, reason,
-      actorUid, createdAt: Date.now(), idempotencyKey, status: "pending",
+      seasonId: 1, actorUid, createdAt: Date.now(), idempotencyKey, status: "pending",
     };
     state.manualGoalAdjustments[idempotencyKey] = saved;
     return state;

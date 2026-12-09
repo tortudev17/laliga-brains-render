@@ -10,7 +10,7 @@ export const onRequest = async ({ request }: FirebaseDatabaseContext): Promise<R
   const source = new URL(request.url);
   const requestOrigin = source.origin;
   const origin = request.headers.get("Origin");
-  const cors = origin === requestOrigin ? { "Access-Control-Allow-Origin": requestOrigin, Vary: "Origin" } : {};
+  const cors: Record<string, string> = origin === requestOrigin ? { "Access-Control-Allow-Origin": requestOrigin, Vary: "Origin" } : {};
 
   if (request.method === "OPTIONS") {
     return new Response(null, {

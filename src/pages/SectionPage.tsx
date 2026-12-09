@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Heart, Trophy, Users } from "lucide-react";
+import { ArrowUpRight, Heart, Trophy, Users } from "../icons";
 import { Link } from "react-router-dom";
 import { apiRequest, deleteFirebaseFile, downloadFirebaseFile, firebaseRead, uploadFirebaseFile } from "../services/api/client";
 import { useAuth } from "../app/AuthContext";

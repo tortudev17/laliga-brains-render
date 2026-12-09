@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowDownLeft, ArrowUpRight, BadgeEuro, CircleHelp, Coins, Crown, RefreshCw, Search, ShieldCheck, ShoppingBag, Sparkles, UserPlus, X } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, BadgeEuro, CircleHelp, Coins, Crown, RefreshCw, Search, ShieldCheck, ShoppingBag, Sparkles, UserPlus, X } from "../icons";
 import { useAuth } from "../app/AuthContext";
 import { apiRequest } from "../services/api/client";
 import "../styles/fantasy.css";

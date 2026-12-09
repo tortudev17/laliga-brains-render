@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Award, Check, ChevronRight, CircleHelp, Coins, RefreshCw, Trophy, X } from "lucide-react";
+import { Award, Check, ChevronRight, CircleHelp, Coins, RefreshCw, Trophy, X } from "../icons";
 import { apiRequest } from "../services/api/client";
 import "../styles/quiz.css";
 

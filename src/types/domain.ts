@@ -56,6 +56,7 @@ export interface ManualGoalAdjustment {
   playerId: string;
   playerName: string;
   amount: number;
+  seasonId: 1;
   reason: string;
   actorUid: string;
   createdAt: number;

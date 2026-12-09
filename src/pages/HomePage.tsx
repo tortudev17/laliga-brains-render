@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { AlertCircle, CalendarDays, ChevronRight, Crown, Trophy } from "lucide-react";
+import { AlertCircle, CalendarDays, ChevronRight, Crown, Trophy } from "../icons";
 import { Link } from "react-router-dom";
 import { firebaseRead } from "../services/api/client";
 import { firebaseConfigured } from "../services/firebase/client";
