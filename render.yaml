@@ -9,6 +9,7 @@ services:
   - type: web
     name: laliga-brains-render
     runtime: node
+    autoDeployTrigger: commit
     region: frankfurt
     plan: free
     buildCommand: npm ci && npm run build
