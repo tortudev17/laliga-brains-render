@@ -22,6 +22,8 @@ export interface MatchRecord {
   score4ESO: number;
   goalscorers4ESO: Record<string, number>;
   goalscorerNames?: Record<string, string>;
+  mvpPlayerId?: string;
+  mvpPlayerName?: string;
   createdAt: number;
   createdBy: string;
   updatedAt?: number;

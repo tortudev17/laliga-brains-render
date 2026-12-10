@@ -14,6 +14,8 @@ export interface HistoricalGoalMatch {
   id: string;
   goalscorers4ESO?: Record<string, number>;
   goalscorerNames?: Record<string, string>;
+  mvpPlayerId?: string;
+  mvpPlayerName?: string;
 }
 
 export function accountPlayerMergeBlockReason(input: {
@@ -44,17 +46,26 @@ export function remapDeletedGhostGoals<TAdjustment extends { playerId: string; p
   unknownPlayerName = "Desconocido",
 ) {
   let goalsMoved = 0;
-  const nextMatches = matches.map((match) => {
+  const nextMatches: HistoricalGoalMatch[] = matches.map((match): HistoricalGoalMatch => {
+    const hasMvp = match.mvpPlayerId === playerId;
     const goals = Number(match.goalscorers4ESO?.[playerId] ?? 0);
-    if (!Number.isSafeInteger(goals) || goals <= 0) return match;
-    goalsMoved += goals;
+    if ((!Number.isSafeInteger(goals) || goals <= 0) && !hasMvp) return match;
     const goalscorers4ESO = { ...(match.goalscorers4ESO ?? {}) };
-    goalscorers4ESO[unknownPlayerId] = Number(goalscorers4ESO[unknownPlayerId] ?? 0) + goals;
-    delete goalscorers4ESO[playerId];
     const goalscorerNames = { ...(match.goalscorerNames ?? {}) };
-    goalscorerNames[unknownPlayerId] = unknownPlayerName;
-    delete goalscorerNames[playerId];
-    return { ...match, goalscorers4ESO, goalscorerNames };
+    if (Number.isSafeInteger(goals) && goals > 0) {
+      goalsMoved += goals;
+      goalscorers4ESO[unknownPlayerId] = Number(goalscorers4ESO[unknownPlayerId] ?? 0) + goals;
+      delete goalscorers4ESO[playerId];
+      goalscorerNames[unknownPlayerId] = unknownPlayerName;
+      delete goalscorerNames[playerId];
+    }
+    const updated = { ...match, goalscorers4ESO, goalscorerNames };
+    if (!hasMvp) return updated;
+    if (unknownPlayerId === "unknown_4eso") {
+      const { mvpPlayerId, ...withoutDeletedPlayerId } = updated;
+      return withoutDeletedPlayerId;
+    }
+    return { ...updated, mvpPlayerId: unknownPlayerId, mvpPlayerName: unknownPlayerName };
   });
   const nextAdjustments = adjustments.map((adjustment) => adjustment.playerId === playerId
     ? { ...adjustment, playerId: unknownPlayerId, playerName: unknownPlayerName }

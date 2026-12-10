@@ -102,7 +102,7 @@ async function manageMatch(action: string, body: Record<string, unknown>, actorU
   const fallbackMaterial = JSON.stringify({
     action, actorUid, matchId: action === "createMatch" ? "new" : matchId, bucket: fallbackBucket,
     date: String(body.date ?? ""), score3ESO: Number(body.score3ESO ?? 0), score4ESO: Number(body.score4ESO ?? 0),
-    goalscorers4ESO: body.goalscorers4ESO ?? {},
+    goalscorers4ESO: body.goalscorers4ESO ?? {}, mvpPlayerId: body.mvpPlayerId ?? "",
   });
   const idempotencyKey = suppliedIdempotencyKey || createHash("sha256").update(fallbackMaterial).digest("hex");
   const stateRef = firebaseDb.ref("laligaBrains/football/state");
@@ -145,6 +145,9 @@ async function manageMatch(action: string, body: Record<string, unknown>, actorU
   ]);
   const previous = oldMatchSnapshot?.val() as StoredMatch | null;
   if (action !== "createMatch" && !previous) throw Object.assign(new Error("No se encontró el partido."), { statusCode: 404 });
+  const mvp = action === "deleteMatch" ? null : Object.hasOwn(body, "mvpPlayerId")
+    ? await validateMvp(body.mvpPlayerId)
+    : previous?.mvpPlayerId && previous.mvpPlayerName ? { id: previous.mvpPlayerId, name: previous.mvpPlayerName } : null;
   if (action !== "createMatch") {
     const stateMatchRef = stateRef.child(`matches/${matchId}`);
     if (!(await stateMatchRef.get()).exists()) {
@@ -166,6 +169,7 @@ async function manageMatch(action: string, body: Record<string, unknown>, actorU
   const ownerSnapshot = previous?.ownershipSnapshot ?? Object.fromEntries(Object.entries((economySnapshot.val() ?? {}) as Record<string, { ownerUid?: string }>).map(([id, player]) => [id, player.ownerUid ?? null]));
   const newRecord: MatchRecord & { dateKey: string; ownershipSnapshot: Record<string, string | null>; revision: number } = {
     id: matchId, playedAt, dateKey, score3ESO: score3, score4ESO: score4, goalscorers4ESO: goalscorers, goalscorerNames,
+    ...(mvp ? { mvpPlayerId: mvp.id, mvpPlayerName: mvp.name } : {}),
     createdAt: previous?.createdAt ?? Date.now(), createdBy: previous?.createdBy ?? actorUid,
     updatedAt: Date.now(), updatedBy: actorUid, ownershipSnapshot: ownerSnapshot, revision: Number(previous?.revision ?? 0) + 1,
   };
@@ -334,6 +338,21 @@ async function validateScorers(goals: Record<string, number>) {
     names[playerId] = String(player.name ?? "Jugador");
   }
   return names;
+}
+
+async function validateMvp(value: unknown): Promise<{ id: string; name: string } | null> {
+  const playerId = String(value ?? "").trim();
+  if (!playerId) return null;
+  if (!/^[a-zA-Z0-9_-]{3,128}$/.test(playerId)) throw asBadRequest("Selecciona un MVP válido.");
+  const [profileSnapshot, archivedSnapshot] = await Promise.all([
+    firebaseDb.ref(`laligaBrains/identity/playerProfiles/${playerId}`).get(),
+    firebaseDb.ref(`laligaBrains/football/state/archivedPlayers/${playerId}`).get(),
+  ]);
+  const player = profileSnapshot.val() as { team?: string; name?: string; archived?: boolean; unknown?: boolean } | null;
+  if (!player || !["3ESO", "4ESO"].includes(String(player.team)) || player.archived || player.unknown || archivedSnapshot.exists()) {
+    throw asBadRequest("El MVP debe ser un jugador activo registrado.");
+  }
+  return { id: playerId, name: String(player.name ?? "Jugador") };
 }
 
 function calculateTeamStats(matches: MatchRecord[]) {
@@ -611,7 +630,7 @@ async function remapPlayerGoalHistory(sourcePlayerId: string, targetPlayerId: st
   let affectedMatchIds: string[] = [];
   const tx = await stateRef.transaction((raw) => {
     const state = { matches: {}, actions: {}, audit: {}, manualGoalAdjustments: {}, ...(raw ?? {}) } as FootballState;
-    affectedMatchIds = Object.values(state.matches ?? {}).filter((match) => Number(match.goalscorers4ESO?.[sourcePlayerId] ?? 0) > 0).map((match) => match.id);
+    affectedMatchIds = Object.values(state.matches ?? {}).filter((match) => Number(match.goalscorers4ESO?.[sourcePlayerId] ?? 0) > 0 || match.mvpPlayerId === sourcePlayerId).map((match) => match.id);
     const result = remapDeletedGhostGoals(
       Object.values(state.matches ?? {}),
       Object.values(state.manualGoalAdjustments ?? {}),
